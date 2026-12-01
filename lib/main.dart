@@ -33,7 +33,7 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AuthScreenState extends State<AuthScreen> {
-  static const String apiBaseUrl = 'https://10.181.165.191/products_lab';
+  static const String apiBaseUrl = 'http://192.168.1.2/products_lab';
   final TextEditingController nameCtrl = TextEditingController();
   final TextEditingController emailCtrl = TextEditingController();
   final TextEditingController passCtrl = TextEditingController();
@@ -192,7 +192,7 @@ class _MainScreenState extends State<MainScreen> {
 
   Future<void> _forceLogout() async {
     // ✅ L'ERREUR DE SYNTAXE EST CORRIGÉE ICI (pas de 'static' ici)
-    const String apiBaseUrl = 'https://10.181.165.191/products_lab';
+    const String apiBaseUrl = 'http://192.168.1.2/products_lab';
 
     // On prévient le serveur de supprimer la session
     await http.post(
@@ -228,7 +228,7 @@ class _MainScreenState extends State<MainScreen> {
 
   Future<void> logoutManual(BuildContext context) async {
     _sessionTimer?.cancel(); // On arrête le minuteur
-    const String apiBaseUrl = 'https://10.181.165.191/products_lab';
+    const String apiBaseUrl = 'http://192.168.1.2/products_lab';
     await http.post(
       Uri.parse('$apiBaseUrl/logout.php'),
       body: {'token': globalToken},
@@ -281,7 +281,7 @@ class SearchTab extends StatefulWidget {
 }
 
 class _SearchTabState extends State<SearchTab> {
-  static const String apiBaseUrl = 'https://10.181.165.191/products_lab';
+  static const String apiBaseUrl = 'http://192.168.1.2/products_lab';
   final _formKey = GlobalKey<FormState>();
   final TextEditingController nameCtrl = TextEditingController();
   List<dynamic> products = [];
@@ -435,7 +435,7 @@ class UpdateTab extends StatefulWidget {
 }
 
 class _UpdateTabState extends State<UpdateTab> {
-  static const String apiBaseUrl = 'https://10.181.165.191/products_lab';
+  static const String apiBaseUrl = 'http://192.168.1.2/products_lab';
   final TextEditingController idCtrl = TextEditingController(text: '1');
   final TextEditingController priceCtrl = TextEditingController();
   bool loading = false;
